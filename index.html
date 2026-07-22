@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VDA Location - Remorques et Vans à Dour</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        :root {
+            --or: #D4AF37;
+            --noir: #1a1a1a;
+            --gris: #f4f4f4;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--noir) 0%, #2d2d2d 100%);
+            color: var(--or);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--or);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav a {
+            color: var(--or);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #fff;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--noir) 0%, #2d2d2d 100%);
+            color: var(--or);
+            padding: 150px 20px 100px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+
+        .hero-icons {
+            font-size: 60px;
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--or);
+            color: var(--noir);
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s;
+            border: 2px solid var(--or);
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--or);
+        }
+
+        .services {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: var(--noir);
+            margin-bottom: 50px;
+            border-bottom: 3px solid var(--or);
+            padding-bottom: 20px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background: var(--gris);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 5px solid var(--or);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .service-icon {
+            font-size: 50px;
+            color: var(--or);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            color: var(--noir);
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .service-card p {
+            color: #666;
+        }
+
+        .pricing {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .pricing-card {
+            background: linear-gradient(135deg, var(--noir) 0%, #2d2d2d 100%);
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+            color: var(--or);
+            border: 3px solid var(--or);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .pricing-card h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 48px;
+            font-weight: bold;
+            color: var(--or);
+            margin: 20px 0;
+        }
+
+        .price-period {
+            font-size: 16px;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        .pricing-description {
+            color: #ccc;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .reservation {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .reservation-container {
+            background: var(--gris);
+            padding: 40px;
+            border-radius: 8px;
+            border-left: 5px solid var(--or);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--noir);
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="file"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--or);
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--noir);
+            box-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .submit-btn {
+            background: var(--or);
+            color: var(--noir);
+            padding: 15px 40px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: var(--noir);
+            color: var(--or);
+            border: 2px solid var(--or);
+        }
+
+        .about {
+            background: linear-gradient(135deg, var(--noir) 0%, #2d2d2d 100%);
+            color: var(--or);
+            padding: 60px 20px;
+            margin-top: 60px;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 3px solid var(--or);
+            padding-bottom: 20px;
+        }
+
+        .about p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #ccc;
+            text-align: center;
+        }
+
+        .contact {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .contact h2 {
+            text-align: center;
+            font-size: 36px;
+            color: var(--noir);
+            margin-bottom: 50px;
+            border-bottom: 3px solid var(--or);
+            padding-bottom: 20px;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .contact-item {
+            padding: 30px;
+            background: var(--gris);
+            border-radius: 8px;
+            border-left: 5px solid var(--or);
+        }
+
+        .contact-item h3 {
+            color: var(--noir);
+            margin-bottom: 15px;
+        }
+
+        .contact-item a {
+            color: var(--or);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background: var(--noir);
+            color: var(--or);
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 16px; }
+            nav a { margin-left: 15px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">
+                <span>🚐</span>
+                VDA Location
+            </a>
+            <nav>
+                <a href="#services">Services</a>
+                <a href="#pricing">Tarifs</a>
+                <a href="#reservation">Réservation</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>VDA Location</h1>
+        <p>Vos remorques et vans de confiance à Dour</p>
+        <div class="hero-icons">
+            <span>🚗</span>
+            <span>🚐</span>
+            <span>📦</span>
+        </div>
+        <a href="#reservation" class="cta-button">Réserver Maintenant</a>
+    </section>
+
+    <section id="services" class="services">
+        <h2 class="section-title">Nos Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🚐</div>
+                <h3>Location de Vans</h3>
+                <p>Des vans spacieux et confortables pour tous vos besoins de transport et de voyage.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📦</div>
+                <h3>Location de Remorques Plateaux</h3>
+                <p>Remorques robustes et fiables pour le transport de marchandises et de matériel.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">✅</div>
+                <h3>Service Professionnel</h3>
+                <p>Une équipe attentive prête à vous aider pour trouver la solution qui vous convient.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+        <h2 class="section-title">Nos Tarifs</h2>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>🚐 Van</h3>
+                <div class="price">50€</div>
+                <div class="price-period">par jour</div>
+                <div class="pricing-description">
+                    <p>Location spacieuse et confortable</p>
+                    <p>Parfait pour vos déplacements</p>
+                </div>
+            </div>
+            <div class="pricing-card">
+                <h3>📦 Remorque Plateau</h3>
+                <div class="price">60€</div>
+                <div class="price-period">par jour</div>
+                <div class="pricing-description">
+                    <p>Transport fiable et robuste</p>
+                    <p>Pour tous vos besoins professionnels</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reservation" class="reservation">
+        <h2 class="section-title">Réserver en Ligne</h2>
+        <div class="reservation-container">
+            <form id="reservationForm">
+                <div class="form-group">
+                    <label for="prenom">Prénom *</label>
+                    <input type="text" id="prenom" name="prenom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nom">Nom *</label>
+                    <input type="text" id="nom" name="nom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telephone">Téléphone *</label>
+                    <input type="tel" id="telephone" name="telephone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="vehicule">Véhicule à louer *</label>
+                    <select id="vehicule" name="vehicule" required onchange="togglePermis()">
+                        <option value="">-- Sélectionnez un véhicule --</option>
+                        <option value="Van">🚐 Van - 50€/jour</option>
+                        <option value="Remorque Plateau">📦 Remorque Plateau - 60€/jour</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date_debut">Date de début *</label>
+                    <input type="date" id="date_debut" name="date_debut" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="date_fin">Date de fin *</label>
+                    <input type="date" id="date_fin" name="date_fin" required>
+                </div>
+
+                <div id="permis-group" class="form-group hidden">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="permis_remorque" name="permis_remorque">
+                        <label for="permis_remorque">Je suis titulaire du permis requis pour conduire une remorque *</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="carte_identite">Cartes d'identité (photos) *</label>
+                    <input type="file" id="carte_identite" name="carte_identite" accept="image/*" multiple required>
+                    <small style="color: #666;">Vous pouvez sélectionner plusieurs photos</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Notes supplémentaires</label>
+                    <textarea id="notes" name="notes" placeholder="Demandes spéciales..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="conditions" name="conditions" required>
+                        <label for="conditions">J'accepte les conditions de location *</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">📧 Envoyer ma Réservation par Email</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="about-container">
+            <h2>À Propos de VDA Location</h2>
+            <p>VDA Location est votre partenaire de confiance pour la location de remorques et de vans à Dour.</p>
+            <p>Nous offrons des véhicules de qualité, bien entretenus et disponibles pour tous vos besoins.</p>
+            <p>Que ce soit pour un déménagement, un transport professionnel ou une aventure en van, nous sommes là pour vous!</p>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Nous Contacter</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3>📧 Email</h3>
+                <a href="mailto:info@vdalocation.be">info@vdalocation.be</a>
+            </div>
+            <div class="contact-item">
+                <h3>📍 Localisation</h3>
+                <p>Dour, Belgique</p>
+            </div>
+            <div class="contact-item">
+                <h3>🕐 Disponibilité</h3>
+                <p>Nous répondons à toutes vos questions!</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 VDA Location - Tous droits réservés | Dour, Belgique</p>
+    </footer>
+
+    <script>
+        function togglePermis() {
+            const vehicule = document.getElementById('vehicule').value;
+            const permisGroup = document.getElementById('permis-group');
+            
+            if (vehicule === 'Remorque Plateau') {
+                permisGroup.classList.remove('hidden');
+            } else {
+                permisGroup.classList.add('hidden');
+                document.getElementById('permis_remorque').checked = false;
+            }
+        }
+
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date_debut').min = today;
+        document.getElementById('date_fin').min = today;
+
+        document.getElementById('date_debut').addEventListener('change', function() {
+            document.getElementById('date_fin').min = this.value;
+        });
+
+        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const vehicule = document.getElementById('vehicule').value;
+            const permis = document.getElementById('permis_remorque');
+
+            if (vehicule === 'Remorque Plateau' && !permis.checked) {
+                alert('⚠️ Vous devez confirmer avoir le permis pour louer une remorque!');
+                return;
+            }
+
+            const formData = {
+                prenom: document.getElementById('prenom').value,
+                nom: document.getElementById('nom').value,
+                email: document.getElementById('email').value,
+                telephone: document.getElementById('telephone').value,
+                vehicule: vehicule,
+                date_debut: document.getElementById('date_debut').value,
+                date_fin: document.getElementById('date_fin').value,
+                permis: vehicule === 'Remorque Plateau' ? 'Confirmé' : 'N/A',
+                notes: document.getElementById('notes').value
+            };
+
+            const subject = 'Nouvelle réservation VDA Location';
+            const body = `Nouvelle réservation reçue!\n\nPrénom: ${formData.prenom}\nNom: ${formData.nom}\nEmail: ${formData.email}\nTéléphone: ${formData.telephone}\n\nVéhicule: ${formData.vehicule}\nDate début: ${formData.date_debut}\nDate fin: ${formData.date_fin}\nPermis remorque: ${formData.permis}\n\nNotes: ${formData.notes}\n\nLes photos de carte d'identité sont en annexe.`;
+
+            const mailtoLink = `mailto:info@vdalocation.be?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.location.href = mailtoLink;
+        });
+    </script>
+</body>
+</html>
